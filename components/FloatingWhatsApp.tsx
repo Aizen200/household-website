@@ -26,7 +26,7 @@ export function FloatingWhatsApp() {
       title="Chat on WhatsApp"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className={`fixed bottom-5 right-5 z-40 flex h-14 items-center gap-3 rounded-full bg-ink pl-4 pr-5 text-bone shadow-[0_14px_38px_rgba(25,22,18,0.24)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:bg-moss ${
+      className={`fixed bottom-5 right-5 z-40 flex h-14 items-center gap-3 rounded-full bg-ink pl-4 pr-5 text-card shadow-[0_14px_38px_rgba(25,22,18,0.24)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:bg-terracotta ${
         visible
           ? "translate-y-0 opacity-100 pointer-events-auto"
           : "translate-y-5 opacity-0 pointer-events-none"

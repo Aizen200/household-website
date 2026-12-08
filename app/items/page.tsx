@@ -18,7 +18,7 @@ async function CatalogContent({
 
 export default function ItemsPage({ searchParams }: ItemsPageProps) {
   return (
-    <div className="min-h-screen flex flex-col bg-alabaster text-ink">
+    <div className="min-h-screen flex flex-col bg-warm text-ink">
       <Header />
 
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-16">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { CATEGORIES } from "@/lib/catalog";
-import { LineReveal, Reveal } from "@/components/Motion";
+import { LineReveal } from "@/components/Motion";
 
 export function CategoryDirectory() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -13,11 +13,8 @@ export function CategoryDirectory() {
     <div>
       <div className="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end md:mb-16">
         <div>
-          <Reveal yOffset={18} durationMs={800}>
-            <p className="eyebrow text-brass">Browse by room</p>
-          </Reveal>
           <LineReveal className="mt-5">
-            <h2 className="max-w-2xl font-display text-[40px] font-light leading-[1] tracking-[-0.025em] text-ink md:text-[56px]">
+            <h2 className="max-w-2xl font-display text-[32px] font-light leading-[1.05] tracking-[-0.02em] text-ink md:text-[44px]">
               A place for every ritual
             </h2>
           </LineReveal>
@@ -56,16 +53,16 @@ export function CategoryDirectory() {
               className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent"
               aria-hidden="true"
             />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-bone">
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-card">
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-bone/65">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-card/65">
                   Now exploring
                 </p>
                 <p className="mt-1.5 font-display text-[26px] font-light">
                   {CATEGORIES[activeIndex].name}
                 </p>
               </div>
-              <span className="text-[12px] text-bone/75">
+              <span className="text-[12px] text-card/75">
                 {CATEGORIES[activeIndex].countLabel}
               </span>
             </div>
@@ -113,8 +110,8 @@ export function CategoryDirectory() {
                     <span
                       className={`grid h-10 w-10 place-items-center rounded-full border text-[15px] transition-all duration-300 ${
                         active
-                          ? "border-ink bg-ink text-bone"
-                          : "border-hairline text-subtle group-hover:border-ink group-hover:text-ink"
+                          ? "border-ink bg-ink text-card"
+                          : "border-hairline text-subtle group-hover:border-ink group-hover:text-card"
                       }`}
                       aria-hidden="true"
                     >

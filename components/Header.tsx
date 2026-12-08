@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { label: "Collection", href: "/items", match: "/items" },
   { label: "Categories", href: "/#categories", match: "" },
   { label: "Our process", href: "/#how-it-works", match: "" },
-  { label: "Journal", href: "/journal", match: "/journal" },
   { label: "About", href: "/about", match: "/about" },
 ];
 
@@ -68,8 +67,8 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
         transparentOverHero ? "fixed top-0 left-0 right-0" : "sticky top-0"
       } z-40 transition-[background-color,border-color,color] duration-500 ${
         isOverHero
-          ? "bg-gradient-to-b from-ink/55 via-ink/18 to-transparent text-bone border-b border-transparent"
-          : "bg-alabaster/90 text-ink border-b border-hairline backdrop-blur-xl"
+          ? "bg-gradient-to-b from-ink/55 via-ink/18 to-transparent text-card border-b border-transparent"
+          : "bg-warm/90 text-ink border-b border-hairline backdrop-blur-xl"
       }`}
     >
       <div className="section-shell h-[76px] lg:h-[84px] flex items-center justify-between gap-6">
@@ -79,14 +78,7 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
           className="group flex items-center gap-3 shrink-0"
           aria-label={`${BRAND.name} home`}
         >
-          <span
-            className={`grid h-9 w-9 place-items-center rounded-full border text-[11px] font-semibold tracking-[0.12em] transition-colors duration-300 ${
-              isOverHero ? "border-bone/45" : "border-ink/25"
-            }`}
-          >
-            {BRAND.shortMark}
-          </span>
-          <span className="font-display text-[22px] font-medium tracking-[0.01em]">
+          <span className="font-display text-[20px] font-medium tracking-[0.01em] text-ink">
             {BRAND.name}
           </span>
         </Link>
@@ -124,11 +116,11 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[12px] font-semibold tracking-[0.04em] transition-all duration-300 ${
               isOverHero
-                ? "border-bone/45 bg-bone/10 text-bone backdrop-blur-md hover:bg-bone hover:text-ink"
-                : "border-ink bg-ink text-bone hover:bg-moss"
+                ? "border-card/45 bg-card/10 text-card backdrop-blur-md hover:bg-card hover:text-ink"
+                : "border-ink bg-ink text-card hover:bg-terracotta"
             }`}
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-[#63b97b]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
             WhatsApp us
           </a>
         </div>
@@ -138,17 +130,17 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="lg:hidden relative grid h-10 w-10 place-items-center rounded-full border border-current/20"
+          className="lg:hidden relative grid h-10 w-10 place-items-center rounded-full bg-ink border border-transparent"
         >
           <span className="sr-only">{mobileOpen ? "Close" : "Menu"}</span>
           <span
-            className={`absolute h-px w-4 bg-current transition-transform duration-300 ${
-              mobileOpen ? "rotate-45" : "-translate-y-[3px]"
+            className={`absolute h-1 w-6 bg-white transition-transform duration-300 ${
+              mobileOpen ? "rotate-45" : "-translate-y-[5px]"
             }`}
           />
           <span
-            className={`absolute h-px w-4 bg-current transition-transform duration-300 ${
-              mobileOpen ? "-rotate-45" : "translate-y-[3px]"
+            className={`absolute h-1 w-6 bg-white transition-transform duration-300 ${
+              mobileOpen ? "-rotate-45" : "translate-y-[5px]"
             }`}
           />
         </button>
@@ -156,14 +148,14 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
 
       <div
         className={`h-[1.5px] origin-left transition-opacity duration-300 ${
-          isOverHero ? "bg-bone/60" : "bg-brass/70"
+          isOverHero ? "bg-card/60" : "bg-brass/70"
         }`}
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
 
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 top-[76px] z-30 bg-alabaster text-ink">
+        <div className="lg:hidden fixed inset-0 top-[76px] z-30 bg-warm text-ink">
           <div className="section-shell flex h-full flex-col pb-10 pt-8">
             <nav className="flex flex-col border-t border-hairline text-[29px] font-light leading-none">
               {[

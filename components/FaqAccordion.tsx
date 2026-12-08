@@ -19,7 +19,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
           <div
             key={item.question}
             className={`transition-colors duration-500 ${
-              isOpen ? "bg-alabaster" : "bg-transparent"
+              isOpen ? "bg-card" : "bg-transparent"
             }`}
           >
             <button
@@ -44,7 +44,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               <span
                 className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border text-[18px] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isOpen
-                    ? "rotate-45 border-ink bg-ink text-bone"
+                    ? "rotate-45 border-ink bg-ink text-white"
                     : "border-hairline text-ink group-hover:border-ink"
                 }`}
                 aria-hidden="true"

@@ -26,7 +26,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
   const related = ITEMS.filter((entry) => entry.slug !== item.slug).slice(0, 3);
 
   return (
-    <div className="min-h-screen flex flex-col bg-alabaster text-ink">
+    <div className="min-h-screen flex flex-col bg-warm text-ink">
       <Header />
 
       <main className="flex-1 max-w-[1600px] w-full mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-16">
@@ -55,7 +55,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Borderless Gallery */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="relative aspect-[4/3] w-full bg-sand overflow-hidden">
+            <div className="relative aspect-[4/3] w-full bg-clay overflow-hidden">
               <Image
                 src={item.image}
                 alt={item.name}
@@ -65,7 +65,7 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
                 className="object-cover"
               />
             </div>
-            <div className="relative aspect-[4/3] w-full bg-sand overflow-hidden">
+            <div className="relative aspect-[4/3] w-full bg-clay overflow-hidden">
               <Image
                 src={item.hoverImage}
                 alt={`${item.name} detail view`}
@@ -85,7 +85,6 @@ export default async function ItemDetailPage({ params }: ItemDetailPageProps) {
               <h1 className="text-[32px] md:text-[42px] font-light leading-[1.12] tracking-[-0.015em] text-ink">
                 {item.name}
               </h1>
-              <p className="mt-3 text-[22px] text-ink">{item.priceDisplay}</p>
               <p className="mt-5 text-[16px] leading-[1.6] text-muted">
                 {item.description}
               </p>

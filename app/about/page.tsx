@@ -24,7 +24,7 @@ const VALUES = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-alabaster text-ink">
+    <div className="min-h-screen flex flex-col bg-warm text-ink">
       <Header />
 
       <main className="flex-1">
@@ -60,7 +60,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 relative aspect-[4/3] w-full bg-sand overflow-hidden">
+          <div className="lg:col-span-6 relative aspect-[4/3] w-full bg-clay overflow-hidden">
             <Image
               src="/images/side-table.jpg"
               alt="Wooden dining interior with neutral textiles and stoneware"
@@ -72,7 +72,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="bg-sand py-14 md:py-20">
+        <section className="bg-clay py-14 md:py-20">
           <div className="max-w-[1600px] mx-auto px-5 md:px-8 lg:px-10">
             <h2 className="text-[28px] md:text-[38px] font-light leading-[1.15] text-ink pb-8 border-b border-hairline">
               Three quiet principles

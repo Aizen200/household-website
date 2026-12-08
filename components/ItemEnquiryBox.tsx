@@ -23,7 +23,7 @@ export function ItemEnquiryBox({ item }: ItemEnquiryBoxProps) {
   });
 
   return (
-    <div className="bg-sand p-6 md:p-7 space-y-5">
+    <div className="bg-clay p-6 md:p-7 space-y-5">
       <div>
         <p className="text-[14px] text-muted leading-relaxed">
           Select handover preference and open a pre-filled message in WhatsApp
@@ -66,7 +66,7 @@ export function ItemEnquiryBox({ item }: ItemEnquiryBoxProps) {
           value={note}
           onChange={(e) => setNote(e.target.value)}
           placeholder="Optional note (quantity, finish, or city)..."
-          className="w-full bg-alabaster px-3.5 py-2.5 text-[14px] text-ink placeholder:text-subtle focus:outline-none resize-none"
+          className="w-full bg-card px-3.5 py-2.5 text-[14px] text-ink placeholder:text-subtle focus:outline-none resize-none"
         />
       </div>
 
@@ -74,7 +74,7 @@ export function ItemEnquiryBox({ item }: ItemEnquiryBoxProps) {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full block text-center bg-ink text-bone py-3.5 px-6 text-[14px] tracking-[0.04em] hover:bg-moss transition-colors"
+        className="w-full block text-center bg-ink text-card py-3.5 px-6 text-[14px] tracking-[0.04em] hover:bg-terracotta transition-colors"
       >
         Enquire on WhatsApp
       </a>

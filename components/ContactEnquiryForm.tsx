@@ -27,7 +27,7 @@ export function ContactEnquiryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-sand p-7 md:p-10 space-y-6">
+    <form onSubmit={handleSubmit} className="bg-clay p-7 md:p-10 space-y-6">
       <div>
         <h2 className="text-[26px] font-light text-ink">Write your enquiry</h2>
       </div>
@@ -46,7 +46,7 @@ export function ContactEnquiryForm() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your name"
-            className="w-full bg-alabaster px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none"
+            className="w-full bg-card px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none"
           />
         </div>
         <div>
@@ -62,7 +62,7 @@ export function ContactEnquiryForm() {
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="Jaipur / Mumbai / Bengaluru"
-            className="w-full bg-alabaster px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none"
+            className="w-full bg-card px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none"
           />
         </div>
       </div>
@@ -78,7 +78,7 @@ export function ContactEnquiryForm() {
           id="contact-category"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full bg-alabaster px-3.5 py-3 text-[14px] text-ink focus:outline-none"
+          className="w-full bg-card px-3.5 py-3 text-[14px] text-ink focus:outline-none"
         >
           <option value="Furniture & Utensils">General Furniture &amp; Utensils</option>
           {CATEGORIES.map((cat) => (
@@ -102,13 +102,13 @@ export function ContactEnquiryForm() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Which chair, table, brass vessel, or tableware set are you looking for?"
-          className="w-full bg-alabaster px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none resize-none"
+          className="w-full bg-card px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none resize-none"
         />
       </div>
 
       <button
         type="submit"
-        className="w-full bg-ink text-bone py-3.5 px-6 text-[14px] tracking-[0.04em] hover:bg-moss transition-colors cursor-pointer"
+        className="w-full bg-ink text-card py-3.5 px-6 text-[14px] tracking-[0.04em] hover:bg-terracotta transition-colors cursor-pointer"
       >
         Send on WhatsApp
       </button>
