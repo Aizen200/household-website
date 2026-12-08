@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root {
+  --bg-alabaster: #e5ddd0;
+  --bg-sand: #d7ccb9;
+  --bg-bone: #f1ece2;
+  --ink-primary: #211d18;
+  --ink-muted: #5b5349;
+  --ink-subtle: #786f63;
+  --border-hairline: rgba(33, 29, 24, 0.16);
+  --accent-moss: #3a4a38;
+}
+
+@theme inline {
+  --color-alabaster: var(--bg-alabaster);
+  --color-sand: var(--bg-sand);
+  --color-bone: var(--bg-bone);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+  --color-subtle: var(--ink-subtle);
+  --color-hairline: var(--border-hairline);
+  --color-moss: var(--accent-moss);
+  --font-display: var(--font-bricolage), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-bricolage), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-alabaster);
+  color: var(--ink-primary);
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-primary);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Sweeping & redrawing hairline underline links */
+.hm-lh,
+.hm-lr {
+  text-decoration: none;
+  display: inline-block;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  padding-bottom: 0.16em;
+}
+
+.hm-lh {
+  background-size: 0% 1px;
+  background-position: right bottom;
+  transition: background-size 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hm-lh:hover,
+.hm-lh[aria-current="page"] {
+  background-size: 100% 1px;
+  background-position: left bottom;
+}
+
+.hm-lr {
+  background-size: 100% 1px;
+  background-position: left bottom;
+}
+
+.hm-lr:hover {
+  animation: hmRedraw 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes hmRedraw {
+  0% {
+    background-size: 100% 1px;
+    background-position: right bottom;
+  }
+  45% {
+    background-size: 0% 1px;
+    background-position: right bottom;
+  }
+  55% {
+    background-size: 0% 1px;
+    background-position: left bottom;
+  }
+  100% {
+    background-size: 100% 1px;
+    background-position: left bottom;
+  }
+}
+
+@keyframes scrollPulse {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+.animate-scroll-line {
+  animation: scrollPulse 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
