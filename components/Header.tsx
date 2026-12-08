@@ -10,11 +10,11 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
-  { label: "Catalog", href: "/items", match: "/items" },
+  { label: "Collection", href: "/items", match: "/items" },
   { label: "Categories", href: "/#categories", match: "" },
-  { label: "How it works", href: "/#how-it-works", match: "" },
+  { label: "Our process", href: "/#how-it-works", match: "" },
+  { label: "Journal", href: "/journal", match: "/journal" },
   { label: "About", href: "/about", match: "/about" },
-  { label: "Contact", href: "/contact", match: "/contact" },
 ];
 
 export function Header({ transparentOverHero = false }: HeaderProps) {
@@ -53,30 +53,47 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
     };
   }, [transparentOverHero]);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
   const isOverHero = transparentOverHero && overHero && !mobileOpen;
 
   return (
     <header
       className={`${
         transparentOverHero ? "fixed top-0 left-0 right-0" : "sticky top-0"
-      } z-40 transition-colors duration-300 backdrop-blur-md ${
+      } z-40 transition-[background-color,border-color,color] duration-500 ${
         isOverHero
-          ? "bg-ink/35 text-bone border-b border-bone/15"
-          : "bg-alabaster/95 text-ink border-b border-hairline"
+          ? "bg-gradient-to-b from-ink/55 via-ink/18 to-transparent text-bone border-b border-transparent"
+          : "bg-alabaster/90 text-ink border-b border-hairline backdrop-blur-xl"
       }`}
     >
-      <div className="max-w-[1600px] mx-auto px-5 md:px-8 lg:px-10 h-[72px] flex items-center justify-between gap-6">
+      <div className="section-shell h-[76px] lg:h-[84px] flex items-center justify-between gap-6">
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
-          className="text-[18px] font-medium tracking-[-0.01em] hover:opacity-75 transition-opacity shrink-0"
+          className="group flex items-center gap-3 shrink-0"
+          aria-label={`${BRAND.name} home`}
         >
-          {BRAND.name}
+          <span
+            className={`grid h-9 w-9 place-items-center rounded-full border text-[11px] font-semibold tracking-[0.12em] transition-colors duration-300 ${
+              isOverHero ? "border-bone/45" : "border-ink/25"
+            }`}
+          >
+            {BRAND.shortMark}
+          </span>
+          <span className="font-display text-[22px] font-medium tracking-[0.01em]">
+            {BRAND.name}
+          </span>
         </Link>
 
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-8 text-[14px]"
+          className="hidden lg:flex items-center gap-8 text-[13px] font-medium"
         >
           {NAV_ITEMS.map((item) => {
             const active =
@@ -86,7 +103,7 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="hm-lh"
+                className="hm-lh opacity-90 hover:opacity-100"
               >
                 {item.label}
               </Link>
@@ -94,48 +111,100 @@ export function Header({ transparentOverHero = false }: HeaderProps) {
           })}
         </nav>
 
+        <div className="hidden lg:flex items-center gap-5">
+          <Link
+            href="/contact"
+            className="hm-lh text-[13px] font-medium opacity-85 hover:opacity-100"
+          >
+            Contact
+          </Link>
+          <a
+            href={buildGeneralEnquiryUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[12px] font-semibold tracking-[0.04em] transition-all duration-300 ${
+              isOverHero
+                ? "border-bone/45 bg-bone/10 text-bone backdrop-blur-md hover:bg-bone hover:text-ink"
+                : "border-ink bg-ink text-bone hover:bg-moss"
+            }`}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-[#63b97b]" />
+            WhatsApp us
+          </a>
+        </div>
+
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
-          className="lg:hidden text-[14px] tracking-[0.06em] uppercase"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          className="lg:hidden relative grid h-10 w-10 place-items-center rounded-full border border-current/20"
         >
-          {mobileOpen ? "Close" : "Menu"}
+          <span className="sr-only">{mobileOpen ? "Close" : "Menu"}</span>
+          <span
+            className={`absolute h-px w-4 bg-current transition-transform duration-300 ${
+              mobileOpen ? "rotate-45" : "-translate-y-[3px]"
+            }`}
+          />
+          <span
+            className={`absolute h-px w-4 bg-current transition-transform duration-300 ${
+              mobileOpen ? "-rotate-45" : "translate-y-[3px]"
+            }`}
+          />
         </button>
       </div>
 
-      {/* Scroll-progress indicator */}
       <div
         className={`h-[1.5px] origin-left transition-opacity duration-300 ${
-          isOverHero ? "bg-bone/70 opacity-70" : "bg-ink/65 opacity-100"
+          isOverHero ? "bg-bone/60" : "bg-brass/70"
         }`}
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
 
       {mobileOpen && (
-        <div className="lg:hidden bg-alabaster text-ink border-t border-hairline px-5 py-8 space-y-6">
-          <nav className="flex flex-col items-start gap-4 text-[18px]">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+        <div className="lg:hidden fixed inset-0 top-[76px] z-30 bg-alabaster text-ink">
+          <div className="section-shell flex h-full flex-col pb-10 pt-8">
+            <nav className="flex flex-col border-t border-hairline text-[29px] font-light leading-none">
+              {[
+                ...NAV_ITEMS,
+                { label: "Contact", href: "/contact", match: "/contact" },
+              ].map((item, idx) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="group flex items-baseline gap-5 border-b border-hairline py-5"
+                >
+                  <span className="font-sans text-[11px] font-medium tracking-[0.12em] text-subtle">
+                    0{idx + 1}
+                  </span>
+                  <span className="font-display transition-transform duration-300 group-hover:translate-x-1">
+                    {item.label}
+                  </span>
+                </Link>
+              ))}
+            </nav>
 
-          <a
-            href={buildGeneralEnquiryUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setMobileOpen(false)}
-            className="w-full block text-center bg-ink text-bone py-3.5 px-6 text-[14px]"
-          >
-            Enquire on WhatsApp
-          </a>
+            <div className="mt-auto space-y-5">
+              <p className="text-[13px] leading-relaxed text-muted">
+                Send us your room dimensions or a photo. We&apos;ll help you
+                choose in minutes.
+              </p>
+              <a
+                href={buildGeneralEnquiryUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="btn btn-dark w-full"
+              >
+                Enquire on WhatsApp
+              </a>
+              <p className="text-center text-[12px] text-subtle">
+                {BRAND.hours}
+              </p>
+            </div>
+          </div>
         </div>
       )}
     </header>

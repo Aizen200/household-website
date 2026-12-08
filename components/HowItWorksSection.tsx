@@ -8,25 +8,25 @@ import { buildBroadcastListUrl, buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 const STEPS = [
   {
     number: "01",
-    title: "Browse by room or utensil",
+    title: "Find your piece",
     detail:
-      "Every piece lists its solid wood or metal material, dimensions, and showroom city. Photographed honestly in natural daylight.",
+      "Browse by room or ritual. Every piece lists its material, dimensions, and showroom city, with honest daylight photography.",
     image: "/images/chair-nordic.jpg",
     imageAlt: "Handcrafted solid timber dining chair against plaster wall",
   },
   {
     number: "02",
-    title: "Message us on WhatsApp",
+    title: "See it up close",
     detail:
-      "Tap Enquire on any chair, bench, brass pot, or stoneware set. A pre-filled message opens so you can ask for extra daylight photos, videos, or set pricing.",
+      "Ask for extra photos, a video of the joinery, or a side-by-side size comparison. We reply in minutes, not days.",
     image: "/images/stoneware-table.jpg",
     imageAlt: "Ceramic tableware pouring on warm wooden table",
   },
   {
     number: "03",
-    title: "Inspect and pay on handover",
+    title: "Make it yours",
     detail:
-      "Confirm local delivery or showroom pickup. Check the finish and joinery in person, then pay via UPI, bank transfer, or cash.",
+      "Choose delivery or showroom pickup. Inspect the finish in person, then pay by UPI, bank transfer, or cash on handover.",
     image: "/images/bench-wood.jpg",
     imageAlt: "Wooden dining setting with slatted timber backdrop",
   },
@@ -36,42 +36,43 @@ export function HowItWorksSection() {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   return (
-    <section
-      id="how-it-works"
-      className="max-w-[1600px] mx-auto px-5 md:px-8 lg:px-10 py-16 md:py-24"
-    >
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
-        <div className="max-w-2xl">
-          <LineReveal>
-            <h2 className="text-[28px] md:text-[42px] font-light leading-[1.14] tracking-[-0.02em] text-ink">
-              Enquiring takes three short steps, made for real homes and not
-              rushed checkouts.
+    <section id="how-it-works" className="section-shell section-pad">
+      <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end md:mb-16">
+        <div className="max-w-3xl">
+          <Reveal yOffset={18} durationMs={800}>
+            <p className="eyebrow text-brass">How it works</p>
+          </Reveal>
+          <LineReveal className="mt-5">
+            <h2 className="font-display text-[40px] font-light leading-[1] tracking-[-0.025em] text-ink md:text-[56px]">
+              From a saved photo to your home, in three thoughtful steps.
             </h2>
           </LineReveal>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-[14px] shrink-0">
+        <div className="flex flex-wrap items-center gap-6 text-[13px] font-medium">
           <a
             href={buildGeneralEnquiryUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="hm-lr text-ink"
+            className="text-link"
           >
             Start a WhatsApp enquiry
+            <span className="text-link-arrow" aria-hidden="true">
+              →
+            </span>
           </a>
           <a
             href={buildBroadcastListUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="hm-lr text-ink/75"
+            className="hm-lr text-muted"
           >
-            Join new-arrivals broadcast
+            Join new-arrivals list
           </a>
         </div>
       </div>
 
-      {/* 3-Column Interactive Focus-Spotlight Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7">
         {STEPS.map((step, idx) => {
           const isHovered = hoveredIndex === idx;
           const isDimmed = hoveredIndex !== null && hoveredIndex !== idx;
@@ -83,57 +84,56 @@ export function HowItWorksSection() {
               durationMs={950}
               delayMs={idx * 110}
             >
-              <div
+              <article
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className={`relative bg-bone border border-hairline flex flex-col h-full transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`group flex h-full flex-col overflow-hidden rounded-[2px] border border-hairline bg-bone transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isHovered
-                    ? "-translate-y-2 border-ink/40"
+                    ? "-translate-y-2 border-ink/25 shadow-[0_28px_70px_rgba(50,42,31,0.12)]"
                     : isDimmed
-                      ? "opacity-65"
+                      ? "opacity-60"
                       : "opacity-100"
                 }`}
               >
-                <div className="relative w-full h-[260px] lg:h-[300px] bg-sand overflow-hidden">
+                <div className="relative aspect-[5/4] w-full overflow-hidden bg-sand">
                   <Image
                     src={step.image}
                     alt={step.imageAlt}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className={`object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isHovered ? "scale-[1.06]" : "scale-100"
+                    className={`object-cover object-center transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isHovered ? "scale-[1.055]" : "scale-100"
                     }`}
                   />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-ink/30 to-transparent"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute left-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-bone/90 font-display text-[20px] text-ink backdrop-blur-md">
+                    {step.number}
+                  </span>
                 </div>
 
-                <div className="p-6 md:p-8 flex-1 flex flex-col justify-between gap-6">
-                  <div>
-                    <span
-                      className={`block text-[32px] font-light leading-none tracking-[-0.02em] transition-colors duration-300 ${
-                        isHovered ? "text-moss" : "text-subtle/60"
-                      }`}
-                    >
-                      {step.number}
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  <h3 className="font-display text-[29px] font-normal leading-[1.05] text-ink">
+                    {step.title}
+                  </h3>
+                  <p className="mt-4 text-[14px] leading-[1.8] text-muted md:text-[15px]">
+                    {step.detail}
+                  </p>
+                  <div className="mt-7 flex items-center justify-between border-t border-hairline pt-5">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-subtle">
+                      Step {step.number}
                     </span>
-                    <h3 className="mt-4 text-[21px] font-normal leading-[1.28] text-ink">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-[14px] md:text-[15px] leading-[1.6] text-muted">
-                      {step.detail}
-                    </p>
-                  </div>
-
-                  {/* Bottom sweeping hairline */}
-                  <div className="relative h-[1px] w-full bg-hairline overflow-hidden">
                     <span
-                      className="absolute inset-0 bg-ink origin-left transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                      style={{
-                        transform: isHovered ? "scaleX(1)" : "scaleX(0)",
-                      }}
+                      className={`h-px bg-ink transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        isHovered ? "w-14" : "w-6"
+                      }`}
+                      aria-hidden="true"
                     />
                   </div>
                 </div>
-              </div>
+              </article>
             </Reveal>
           );
         })}
