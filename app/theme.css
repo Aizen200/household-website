@@ -905,51 +905,60 @@ body.is-ready .hero__reveal {
   letter-spacing: 0.01em;
 }
 
-/* Filter bar */
-.filter-stack {
-  display: grid;
-  gap: 14px;
-  margin-bottom: var(--block-gap);
-}
-.filter-row {
+/* Editorial category bar */
+.catalog-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
   align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--block-gap);
 }
-.filter-row__label {
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.catalog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(20px, 2.6vw, 38px);
+}
+.catalog-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 18px;
+  font-family: var(--font-display);
+  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--ink-3);
-  margin-right: 6px;
-}
-.chip {
-  padding: 9px 18px;
-  border: 1px solid var(--line);
-  border-radius: var(--r-pill);
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
-  color: var(--ink-2);
-  background: transparent;
+  transition: color 0.35s var(--ease);
   user-select: none;
-  transition: all 0.35s var(--ease);
 }
-.chip:hover {
-  border-color: var(--ink);
+.catalog-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--brass-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.catalog-tab:hover {
   color: var(--ink);
 }
-.chip.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--card);
+.catalog-tab:hover::after {
+  transform: scaleX(1);
+  background: var(--ink-3);
 }
-.filter-count {
-  margin-left: auto;
-  font-size: 0.8rem;
-  color: var(--ink-3);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.catalog-tab.is-active {
+  color: var(--ink);
+}
+.catalog-tab.is-active::after {
+  transform: scaleX(1);
+  background: var(--brass-deep);
 }
 .card-grid[data-filtering] .product {
   animation: gridIn 0.55s var(--ease) both;
@@ -1455,13 +1464,13 @@ body.is-ready .hero__reveal {
 /* ------------------------------------------------------------------ */
 /* REVEALS, MASKED LINES, LAYOUT HELPERS, PDP                         */
 /* ------------------------------------------------------------------ */
-.reveal {
+[data-reveal] {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
   transition-delay: var(--rd, 0ms);
 }
-.reveal.is-in {
+[data-reveal][data-in="1"] {
   opacity: 1;
   transform: none;
 }
@@ -1478,9 +1487,11 @@ body.is-ready .hero__reveal {
   transition: transform 1s var(--ease);
   transition-delay: var(--rd, 0ms);
 }
-.reveal.is-in .mask-line > span,
-.is-in .mask-line > span,
-.mask-line.is-in > span {
+[data-reveal][data-in="1"] .mask-line > span,
+[data-mask][data-in="1"] .mask-line > span,
+[data-in="1"] .mask-line > span,
+.mask-line.is-in > span,
+.mask-line[data-in="1"] > span {
   transform: none;
 }
 
@@ -1693,7 +1704,7 @@ body.is-ready .hero__reveal {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-  .reveal,
+  [data-reveal],
   .hero__reveal,
   .hero__title .line > span,
   .mask-line > span,

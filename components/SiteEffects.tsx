@@ -14,42 +14,36 @@ export function SiteEffects() {
     ).matches;
 
     let io: IntersectionObserver | undefined;
-    if (!prefersReduced) {
+    let rafReveal = 0;
+
+    rafReveal = window.requestAnimationFrame(() => {
+      const revealEls = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-reveal], [data-mask]")
+      );
+
+      if (prefersReduced) {
+        revealEls.forEach((el) => el.setAttribute("data-in", "1"));
+        return;
+      }
+
       io = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
             const el = entry.target as HTMLElement;
-            el.classList.add("is-in");
+            el.setAttribute("data-in", "1");
             io?.unobserve(el);
           });
         },
         { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
       );
-    }
 
-    const bindTargets = () => {
-      const revealEls = Array.from(
-        document.querySelectorAll<HTMLElement>("[data-reveal], [data-mask]")
-      );
       revealEls.forEach((el) => {
-        if (el.hasAttribute("data-reveal")) {
-          el.classList.add("reveal");
-        }
-        if (prefersReduced) {
-          el.classList.add("is-in");
-        } else if (!el.classList.contains("is-in")) {
+        if (el.getAttribute("data-in") !== "1") {
           io?.observe(el);
         }
       });
-    };
-
-    bindTargets();
-
-    const mo = new MutationObserver(() => {
-      bindTargets();
     });
-    mo.observe(document.body, { childList: true, subtree: true });
 
     const parallaxEls = Array.from(
       document.querySelectorAll<HTMLElement>("[data-parallax]")
@@ -81,7 +75,7 @@ export function SiteEffects() {
     }
 
     return () => {
-      mo.disconnect();
+      window.cancelAnimationFrame(rafReveal);
       io?.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);

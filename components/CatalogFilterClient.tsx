@@ -76,31 +76,32 @@ export function CatalogFilterClient() {
 
   return (
     <>
-      <div className="filter-stack">
-        <div className="filter-row" data-filter-bar>
-          <span className="filter-row__label">Category</span>
+      <div className="catalog-bar" data-filter-bar>
+        <div className="catalog-tabs" role="tablist" aria-label="Filter by category">
           <button
             type="button"
-            className={`chip ${selectedCategory === "all" ? "is-active" : ""}`}
+            role="tab"
+            aria-selected={selectedCategory === "all"}
+            className={`catalog-tab ${selectedCategory === "all" ? "is-active" : ""}`}
             onClick={() => selectCategory("all")}
           >
-            All ({ITEMS.length})
+            All pieces
           </button>
-          {CATEGORIES.map((cat) => (
-            <button
-              key={cat.slug}
-              type="button"
-              className={`chip ${
-                selectedCategory === cat.slug ? "is-active" : ""
-              }`}
-              onClick={() => selectCategory(cat.slug)}
-            >
-              {cat.name}
-            </button>
-          ))}
-          <span className="filter-count" data-filter-count>
-            {filtered.length} {filtered.length === 1 ? "piece" : "pieces"}
-          </span>
+          {CATEGORIES.map((cat) => {
+            const active = selectedCategory === cat.slug;
+            return (
+              <button
+                key={cat.slug}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                className={`catalog-tab ${active ? "is-active" : ""}`}
+                onClick={() => selectCategory(cat.slug)}
+              >
+                {cat.name}
+              </button>
+            );
+          })}
         </div>
       </div>
 
