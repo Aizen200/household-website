@@ -7,7 +7,10 @@ export function SiteEffects() {
   const pathname = usePathname();
 
   useEffect(() => {
-    document.body.classList.add("is-ready");
+    const activePreloader = document.querySelector(".preloader:not(.is-done)");
+    if (!activePreloader) {
+      document.body.classList.add("is-ready");
+    }
 
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
