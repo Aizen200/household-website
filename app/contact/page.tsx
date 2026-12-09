@@ -1,3 +1,5 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
@@ -5,60 +7,127 @@ import { BRAND, buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-warm text-ink">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-5 space-y-8">
-            <div>
-              <h1 className="text-[36px] md:text-[50px] font-light leading-[1.1] tracking-[-0.02em] text-ink">
-                Say hello
-              </h1>
-              <p className="mt-4 text-[16px] leading-[1.6] text-muted max-w-md">
-                Whether you want daylight photos of a chair, cookware capacity
-                advice, or showroom timings, message us directly on WhatsApp.
-              </p>
-            </div>
-
-            <div className="border-t border-hairline divide-y divide-hairline text-[15px]">
-              <div className="py-5">
-                <p className="text-[13px] text-subtle mb-1.5">WhatsApp</p>
-                <p className="text-ink">{BRAND.whatsappDisplay}</p>
-                <p className="text-muted text-[14px] mt-1">{BRAND.hours}</p>
+      <main className="flex-1">
+        <section className="page-head">
+          <div className="shell">
+            <div className="split">
+              <div data-reveal>
+                <h1 className="display-1" data-mask>
+                  <span className="mask-line">
+                    <span>Say hello</span>
+                  </span>
+                </h1>
               </div>
-              <div className="py-5">
-                <p className="text-[13px] text-subtle mb-1.5">Email</p>
-                <a
-                  href={`mailto:${BRAND.email}`}
-                  className="text-ink underline underline-offset-[6px] decoration-1 decoration-ink/40"
-                >
-                  {BRAND.email}
-                </a>
-              </div>
-              <div className="py-5">
-                <p className="text-[13px] text-subtle mb-1.5">Showroom</p>
-                <p className="text-ink">{BRAND.showroomAddress}</p>
-                <p className="text-muted text-[14px] mt-1">{BRAND.city}</p>
-              </div>
-            </div>
-
-            <div>
-              <a
-                href={buildGeneralEnquiryUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[15px] text-ink underline underline-offset-[7px] decoration-1 hover:opacity-60"
+              <div
+                data-reveal
+                style={{ "--rd": "120ms" } as CSSProperties}
               >
-                Open WhatsApp directly
-              </a>
+                <p className="lede">
+                  Whether you want daylight photos of a chair, cookware capacity
+                  advice, or showroom timings, message us directly on WhatsApp.
+                </p>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div className="lg:col-span-7">
-            <ContactEnquiryForm />
+        <section className="section" style={{ paddingTop: 0 }}>
+          <div className="shell">
+            <div className="contact-grid">
+              <div data-reveal>
+                <dl className="contact-facts">
+                  <div>
+                    <dt>WhatsApp</dt>
+                    <dd>
+                      {BRAND.whatsappDisplay}
+                      <small>{BRAND.hours}</small>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Email</dt>
+                    <dd>
+                      <a
+                        className="link-underline"
+                        href={`mailto:${BRAND.email}`}
+                      >
+                        {BRAND.email}
+                      </a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Showroom</dt>
+                    <dd>
+                      {BRAND.showroomAddress}
+                      <small>{BRAND.city}</small>
+                    </dd>
+                  </div>
+                </dl>
+                <div
+                  className="cluster"
+                  style={{ marginTop: "var(--stack-4)" }}
+                >
+                  <a
+                    className="btn btn--brass"
+                    href={buildGeneralEnquiryUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open WhatsApp directly
+                  </a>
+                  <Link className="btn btn--outline" href="/items">
+                    Browse collection
+                  </Link>
+                </div>
+              </div>
+
+              <div
+                className="form-card"
+                data-reveal
+                style={{ "--rd": "120ms" } as CSSProperties}
+              >
+                <h2
+                  className="display-3"
+                  style={{ marginBottom: "var(--stack-4)" }}
+                >
+                  Write your enquiry
+                </h2>
+                <ContactEnquiryForm />
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
+
+        <section className="section band band--line">
+          <div className="shell">
+            <div
+              className="center flow-lg"
+              style={{ maxWidth: "660px", marginInline: "auto" }}
+              data-reveal
+            >
+              <h2 className="display-2">
+                <span className="mask-line is-in">
+                  <span>Quiet objects for everyday living.</span>
+                </span>
+              </h2>
+              <div className="cluster" style={{ justifyContent: "center" }}>
+                <a
+                  className="btn btn--brass btn--lg"
+                  href={buildGeneralEnquiryUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Chat on WhatsApp
+                </a>
+                <Link className="btn btn--outline btn--lg" href="/items">
+                  Explore catalog
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />

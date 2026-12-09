@@ -7,80 +7,63 @@ import { BRAND, buildWhatsAppUrl } from "@/lib/whatsapp";
 export function ContactEnquiryForm() {
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
-  const [category, setCategory] = useState("Furniture & Utensils");
+  const [category, setCategory] = useState("General");
   const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(e: FormEvent) {
     e.preventDefault();
     const lines = [
-      `Hi ${BRAND.name}!`,
-      name ? `My name is ${name}.` : "",
-      city ? `City: ${city}.` : "",
-      `Enquiry area: ${category}.`,
-      message.trim()
-        ? `Message: ${message.trim()}`
-        : "I'd like to enquire about availability and delivery.",
+      `Hi ${BRAND.name}! I'd like to enquire:`,
+      name ? `• Name: ${name}` : "",
+      city ? `• City: ${city}` : "",
+      category ? `• Category: ${category}` : "",
+      message.trim() ? `• Message: ${message.trim()}` : "",
     ].filter(Boolean);
 
-    const url = buildWhatsAppUrl(lines.join(" "));
+    setSubmitted(true);
+    const url = buildWhatsAppUrl(lines.join("\n"));
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-clay p-7 md:p-10 space-y-6">
-      <div>
-        <h2 className="text-[26px] font-light text-ink">Write your enquiry</h2>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <div>
-          <label
-            htmlFor="contact-name"
-            className="block text-[13px] text-subtle mb-1.5"
-          >
-            Name
-          </label>
+    <form onSubmit={handleSubmit} className="form">
+      <div className="form-row">
+        <div className="field">
+          <label htmlFor="c-name">Name</label>
           <input
-            id="contact-name"
+            id="c-name"
+            name="name"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Your name"
-            className="w-full bg-card px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none"
+            placeholder="Ananya Sharma"
+            required
           />
         </div>
-        <div>
-          <label
-            htmlFor="contact-city"
-            className="block text-[13px] text-subtle mb-1.5"
-          >
-            City
-          </label>
+        <div className="field">
+          <label htmlFor="c-city">City</label>
           <input
-            id="contact-city"
+            id="c-city"
+            name="city"
             type="text"
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            placeholder="Jaipur / Mumbai / Bengaluru"
-            className="w-full bg-card px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none"
+            placeholder="Jaipur"
           />
         </div>
       </div>
 
-      <div>
-        <label
-          htmlFor="contact-category"
-          className="block text-[13px] text-subtle mb-1.5"
-        >
-          Category
-        </label>
+      <div className="field">
+        <label htmlFor="c-interest">Category</label>
         <select
-          id="contact-category"
+          id="c-interest"
+          name="interest"
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="w-full bg-card px-3.5 py-3 text-[14px] text-ink focus:outline-none"
         >
-          <option value="Furniture & Utensils">General Furniture &amp; Utensils</option>
+          <option value="General">General</option>
+          <option value="Furniture & Utensils">Furniture &amp; Utensils</option>
           {CATEGORIES.map((cat) => (
             <option key={cat.slug} value={cat.name}>
               {cat.name}
@@ -89,29 +72,34 @@ export function ContactEnquiryForm() {
         </select>
       </div>
 
-      <div>
-        <label
-          htmlFor="contact-message"
-          className="block text-[13px] text-subtle mb-1.5"
-        >
-          Message
-        </label>
+      <div className="field">
+        <label htmlFor="c-message">Message</label>
         <textarea
-          id="contact-message"
-          rows={4}
+          id="c-message"
+          name="message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Which chair, table, brass vessel, or tableware set are you looking for?"
-          className="w-full bg-card px-3.5 py-3 text-[14px] text-ink placeholder:text-subtle focus:outline-none resize-none"
+          placeholder="e.g. Need four dining chairs and a low bench for a compact flat in Jaipur."
         />
       </div>
 
-      <button
-        type="submit"
-        className="w-full bg-ink text-card py-3.5 px-6 text-[14px] tracking-[0.04em] hover:bg-terracotta transition-colors cursor-pointer"
-      >
+      <button className="btn btn--brass btn--lg btn--block" type="submit">
         Send on WhatsApp
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
       </button>
+      <p className="form-note">
+        {submitted
+          ? "Opening WhatsApp with your message…"
+          : "This composes a WhatsApp message for you. Nothing is stored on our servers."}
+      </p>
     </form>
   );
 }

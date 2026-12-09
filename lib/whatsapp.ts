@@ -32,12 +32,11 @@ export function buildBroadcastListUrl(): string {
 export function buildItemEnquiryUrl(params: {
   name: string;
   sku: string;
-  priceDisplay: string;
   deliveryMode?: "pickup" | "delivery";
   note?: string;
 }): string {
   const parts = [
-    `Hi ${BRAND.name}! I'd like to enquire about "${params.name}" (${params.sku} · ${params.priceDisplay}).`,
+    `Hi ${BRAND.name}! I'd like to enquire about "${params.name}" (${params.sku}).`,
   ];
   if (params.deliveryMode === "pickup") {
     parts.push("I prefer showroom inspection / pickup.");

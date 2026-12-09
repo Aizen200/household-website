@@ -17,66 +17,59 @@ export function ItemEnquiryBox({ item }: ItemEnquiryBoxProps) {
   const waUrl = buildItemEnquiryUrl({
     name: item.name,
     sku: item.sku,
-    priceDisplay: item.priceDisplay,
     deliveryMode,
     note,
   });
 
   return (
-    <div className="bg-clay p-6 md:p-7 space-y-5">
-      <div>
-        <p className="text-[14px] text-muted leading-relaxed">
-          Select handover preference and open a pre-filled message in WhatsApp
-          for extra daylight photos or reservation.
-        </p>
-      </div>
-
-      <div className="flex items-center gap-6 text-[14px]">
+    <div className="handover">
+      <p className="form-note">
+        Select handover preference and open a pre-filled message in WhatsApp
+        for extra daylight photos or reservation.
+      </p>
+      <span className="handover__label">Handover</span>
+      <div className="toggle" data-handover>
         <button
           type="button"
+          className={deliveryMode === "delivery" ? "is-active" : ""}
           onClick={() => setDeliveryMode("delivery")}
-          className={`cursor-pointer pb-1 transition-colors ${
-            deliveryMode === "delivery"
-              ? "text-ink border-b border-ink"
-              : "text-subtle hover:text-ink"
-          }`}
         >
           Delivery
         </button>
         <button
           type="button"
+          className={deliveryMode === "pickup" ? "is-active" : ""}
           onClick={() => setDeliveryMode("pickup")}
-          className={`cursor-pointer pb-1 transition-colors ${
-            deliveryMode === "pickup"
-              ? "text-ink border-b border-ink"
-              : "text-subtle hover:text-ink"
-          }`}
         >
           Showroom pickup
         </button>
       </div>
-
-      <div>
-        <label htmlFor="item-note" className="sr-only">
-          Optional note
-        </label>
-        <textarea
+      <div className="field">
+        <label htmlFor="item-note">Optional note</label>
+        <input
           id="item-note"
-          rows={2}
+          type="text"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Optional note (quantity, finish, or city)..."
-          className="w-full bg-card px-3.5 py-2.5 text-[14px] text-ink placeholder:text-subtle focus:outline-none resize-none"
+          placeholder="e.g. Set of 4, clear lacquer, want a joinery video"
         />
       </div>
-
       <a
+        className="btn btn--brass btn--lg"
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-full block text-center bg-ink text-card py-3.5 px-6 text-[14px] tracking-[0.04em] hover:bg-terracotta transition-colors"
       >
         Enquire on WhatsApp
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
       </a>
     </div>
   );

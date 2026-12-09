@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import "./theme.css";
 import { BRAND } from "@/lib/whatsapp";
+import { Preloader } from "@/components/Preloader";
+import { SiteEffects } from "@/components/SiteEffects";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600"],
   style: ["normal", "italic"],
@@ -26,10 +29,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${dmSans.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-alabaster text-ink">
+      <body>
+        <Preloader />
+        <SiteEffects />
         {children}
+        <FloatingWhatsApp />
       </body>
     </html>
   );

@@ -6,199 +6,119 @@ import { useEffect, useState } from "react";
 import { BRAND, buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
 interface HeaderProps {
-  transparentOverHero?: boolean;
+  isDark?: boolean;
 }
 
 const NAV_ITEMS = [
   { label: "Collection", href: "/items", match: "/items" },
-  { label: "Categories", href: "/#categories", match: "" },
   { label: "Our process", href: "/#how-it-works", match: "" },
   { label: "About", href: "/about", match: "/about" },
+  { label: "Contact", href: "/contact", match: "/contact" },
 ];
 
-export function Header({ transparentOverHero = false }: HeaderProps) {
+export function Header({ isDark = false }: HeaderProps) {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [overHero, setOverHero] = useState(transparentOverHero);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [stuck, setStuck] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    let rafId = 0;
-
-    const update = () => {
-      rafId = 0;
-      if (transparentOverHero) {
-        const hero = document.getElementById("hero");
-        setOverHero(Boolean(hero && hero.getBoundingClientRect().bottom > 90));
-      }
-      const doc = document.documentElement;
-      const maxScroll = doc.scrollHeight - window.innerHeight;
-      const pct =
-        maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-      setScrollProgress(pct);
-    };
-
     const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
+      setStuck(window.scrollY > 40);
     };
-
-    rafId = window.requestAnimationFrame(update);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
-    return () => {
-      window.cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [transparentOverHero]);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? "hidden" : "";
+    document.body.classList.toggle("nav-open", menuOpen);
     return () => {
-      document.body.style.overflow = "";
+      document.body.classList.remove("nav-open");
     };
-  }, [mobileOpen]);
-
-  const isOverHero = transparentOverHero && overHero && !mobileOpen;
+  }, [menuOpen]);
 
   return (
-    <header
-      className={`${
-        transparentOverHero ? "fixed top-0 left-0 right-0" : "sticky top-0"
-      } z-40 transition-[background-color,border-color,color] duration-500 ${
-        isOverHero
-          ? "bg-gradient-to-b from-ink/55 via-ink/18 to-transparent text-card border-b border-transparent"
-          : "bg-warm/90 text-ink border-b border-hairline backdrop-blur-xl"
-      }`}
-    >
-      <div className="section-shell h-[76px] lg:h-[84px] flex items-center justify-between gap-6">
-        <Link
-          href="/"
-          onClick={() => setMobileOpen(false)}
-          className="group flex items-center gap-3 shrink-0"
-          aria-label={`${BRAND.name} home`}
-        >
-          <span className="font-display text-[20px] font-medium tracking-[0.01em] text-ink">
-            {BRAND.name}
-          </span>
-        </Link>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-8 text-[13px] font-medium"
-        >
-          {NAV_ITEMS.map((item) => {
-            const active =
-              item.match !== "" && pathname.startsWith(item.match);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                className="hm-lh opacity-90 hover:opacity-100"
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="hidden lg:flex items-center gap-5">
-          <Link
-            href="/contact"
-            className="hm-lh text-[13px] font-medium opacity-85 hover:opacity-100"
-          >
-            Contact
-          </Link>
-          <a
-            href={buildGeneralEnquiryUrl()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-[12px] font-semibold tracking-[0.04em] transition-all duration-300 ${
-              isOverHero
-                ? "border-card/45 bg-card/10 text-card backdrop-blur-md hover:bg-card hover:text-ink"
-                : "border-ink bg-ink text-card hover:bg-terracotta"
-            }`}
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-terracotta" />
-            WhatsApp us
-          </a>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="lg:hidden relative grid h-10 w-10 place-items-center rounded-full bg-ink border border-transparent"
-        >
-          <span className="sr-only">{mobileOpen ? "Close" : "Menu"}</span>
-          <span
-            className={`absolute h-1 w-6 bg-white transition-transform duration-300 ${
-              mobileOpen ? "rotate-45" : "-translate-y-[5px]"
-            }`}
-          />
-          <span
-            className={`absolute h-1 w-6 bg-white transition-transform duration-300 ${
-              mobileOpen ? "-rotate-45" : "translate-y-[5px]"
-            }`}
-          />
-        </button>
-      </div>
-
-      <div
-        className={`h-[1.5px] origin-left transition-opacity duration-300 ${
-          isOverHero ? "bg-card/60" : "bg-brass/70"
+    <>
+      <header
+        className={`site-header ${isDark ? "is-dark" : ""} ${
+          stuck ? "is-stuck" : ""
         }`}
-        style={{ transform: `scaleX(${scrollProgress})` }}
-        aria-hidden="true"
-      />
+      >
+        <div className="site-header__inner">
+          <Link
+            className="brand"
+            href="/"
+            aria-label={`${BRAND.name} home`}
+            onClick={() => setMenuOpen(false)}
+          >
+            <span className="brand__mark">{BRAND.shortMark}</span>
+            <span className="brand__name">
+              <b>{BRAND.name}</b>
+              <span>Furniture &amp; everyday utensils</span>
+            </span>
+          </Link>
 
-      {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 top-[76px] z-30 bg-warm text-ink">
-          <div className="section-shell flex h-full flex-col pb-10 pt-8">
-            <nav className="flex flex-col border-t border-hairline text-[29px] font-light leading-none">
-              {[
-                ...NAV_ITEMS,
-                { label: "Contact", href: "/contact", match: "/contact" },
-              ].map((item, idx) => (
+          <nav className="nav" aria-label="Primary">
+            {NAV_ITEMS.map((item) => {
+              const active =
+                item.match &&
+                (item.match === "/items"
+                  ? pathname.startsWith("/items")
+                  : pathname === item.match);
+              return (
                 <Link
-                  key={item.href}
+                  key={item.label}
+                  className="nav__link"
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="group flex items-baseline gap-5 border-b border-hairline py-5"
+                  aria-current={active ? "page" : undefined}
                 >
-                  <span className="font-sans text-[11px] font-medium tracking-[0.12em] text-subtle">
-                    0{idx + 1}
-                  </span>
-                  <span className="font-display transition-transform duration-300 group-hover:translate-x-1">
-                    {item.label}
-                  </span>
+                  {item.label}
                 </Link>
-              ))}
-            </nav>
+              );
+            })}
+          </nav>
 
-            <div className="mt-auto space-y-5">
-              <p className="text-[13px] leading-relaxed text-muted">
-                Send us your room dimensions or a photo. We&apos;ll help you
-                choose in minutes.
-              </p>
-              <a
-                href={buildGeneralEnquiryUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setMobileOpen(false)}
-                className="btn btn-dark w-full"
-              >
-                Enquire on WhatsApp
-              </a>
-              <p className="text-center text-[12px] text-subtle">
-                {BRAND.hours}
-              </p>
-            </div>
+          <div className="header-actions">
+            <a
+              className="btn btn--brass"
+              href={buildGeneralEnquiryUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp us
+            </a>
+            <button
+              type="button"
+              className="nav-toggle"
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <span />
+            </button>
           </div>
         </div>
-      )}
-    </header>
+      </header>
+
+      <div className="drawer" id="menu">
+        {NAV_ITEMS.map((item) => (
+          <Link
+            key={item.label}
+            href={item.href}
+            onClick={() => setMenuOpen(false)}
+          >
+            {item.label}
+          </Link>
+        ))}
+        <a
+          href={buildGeneralEnquiryUrl()}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setMenuOpen(false)}
+        >
+          WhatsApp us
+        </a>
+      </div>
+    </>
   );
 }

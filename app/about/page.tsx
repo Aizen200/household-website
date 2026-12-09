@@ -1,100 +1,172 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import type { FaqItem } from "@/lib/catalog";
 import { BRAND, buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
-const VALUES = [
+const PRINCIPLES: FaqItem[] = [
   {
-    number: "01",
-    title: "Built for everyday rooms",
-    body: "Every chair, bench, brass kadai, and stoneware bowl in our collection is chosen for daily family use, with sturdy joinery, thick-gauge metal, and honest finishes.",
+    question: "Built for everyday rooms",
+    answer:
+      "Every chair, bench, brass kadai, and stoneware bowl in our collection is chosen for daily family use, with sturdy joinery, thick-gauge metal, and honest finishes.",
   },
   {
-    number: "02",
-    title: "Honest daylight inspection",
-    body: "We photograph every piece in natural light and share unedited WhatsApp clips of wood grain, undersides, or cookware weight before you confirm.",
+    question: "Honest daylight inspection",
+    answer:
+      "We photograph every piece in natural light and share unedited WhatsApp clips of wood grain, undersides, or cookware weight before you confirm.",
   },
   {
-    number: "03",
-    title: "Conversations over checkouts",
-    body: "Furnishing a dining room or equipping a kitchen works better with a real reply in minutes than an automated cart. One WhatsApp thread covers sizing, availability, and delivery.",
+    question: "Conversations over checkouts",
+    answer:
+      "Furnishing a dining room or equipping a kitchen works better with a real reply in minutes than an automated cart. One WhatsApp thread covers sizing, availability, and delivery.",
   },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-warm text-ink">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
       <main className="flex-1">
-        <section className="max-w-[1600px] mx-auto px-5 md:px-8 lg:px-10 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <h1 className="text-[36px] md:text-[50px] font-light leading-[1.1] tracking-[-0.02em] text-ink">
-              Furniture &amp; utensils made to stay in homes, not landfill.
-            </h1>
-            <p className="text-[16px] leading-[1.7] text-muted max-w-xl">
-              {BRAND.name} brings together small-batch timber furniture and
-              traditional Indian kitchen utensils, from oak dining chairs and
-              sheesham benches to kalai-lined brass cookware and stoneware sets.
-            </p>
-            <p className="text-[16px] leading-[1.7] text-muted max-w-xl">
-              Instead of forcing a rushed online checkout on tactile pieces,
-              every enquiry goes straight to our showroom team on WhatsApp.
-            </p>
-            <div className="pt-4 flex flex-wrap items-center gap-8 text-[15px]">
-              <Link
-                href="/items"
-                className="text-ink underline underline-offset-[7px] decoration-1 hover:opacity-60"
+        <section className="page-head">
+          <div className="shell">
+            <div className="split">
+              <div data-reveal>
+                <h1 className="display-1" data-mask>
+                  <span className="mask-line">
+                    <span>Furniture &amp; utensils made</span>
+                  </span>
+                  <span
+                    className="mask-line"
+                    style={{ "--rd": "90ms" } as CSSProperties}
+                  >
+                    <span>to stay in homes,</span>
+                  </span>
+                  <span
+                    className="mask-line"
+                    style={{ "--rd": "180ms" } as CSSProperties}
+                  >
+                    <span>not landfill.</span>
+                  </span>
+                </h1>
+              </div>
+              <div
+                className="flow-lg"
+                data-reveal
+                style={{ "--rd": "120ms" } as CSSProperties}
               >
-                See the collection
-              </Link>
-              <a
-                href={buildGeneralEnquiryUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ink underline underline-offset-[7px] decoration-1 hover:opacity-60"
-              >
-                Enquire on WhatsApp
-              </a>
+                <p className="lede">
+                  {BRAND.name} brings together small-batch timber furniture and
+                  traditional Indian kitchen utensils, from oak dining chairs
+                  and sheesham benches to kalai-lined brass cookware and
+                  stoneware sets.
+                </p>
+                <p className="lede">
+                  Instead of forcing a rushed online checkout on tactile pieces,
+                  every enquiry goes straight to our showroom team on WhatsApp.
+                </p>
+                <div className="cluster">
+                  <Link className="btn" href="/items">
+                    See the collection
+                  </Link>
+                  <a
+                    className="link-arrow"
+                    href={buildGeneralEnquiryUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Enquire on WhatsApp
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      width="16"
+                      height="16"
+                      aria-hidden="true"
+                    >
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
-          </div>
-
-          <div className="lg:col-span-6 relative aspect-[4/3] w-full bg-clay overflow-hidden">
-            <Image
-              src="/images/side-table.jpg"
-              alt="Wooden dining interior with neutral textiles and stoneware"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
-            />
           </div>
         </section>
 
-        <section className="bg-clay py-14 md:py-20">
-          <div className="max-w-[1600px] mx-auto px-5 md:px-8 lg:px-10">
-            <h2 className="text-[28px] md:text-[38px] font-light leading-[1.15] text-ink pb-8 border-b border-hairline">
-              Three quiet principles
-            </h2>
+        <section className="section section--flush-top">
+          <div className="shell-wide">
+            <figure
+              style={{
+                borderRadius: "var(--r-lg)",
+                overflow: "hidden",
+                margin: 0,
+              }}
+              data-reveal
+              data-parallax="0.04"
+            >
+              <div
+                className="relative w-full"
+                style={{ aspectRatio: "21 / 9" }}
+              >
+                <Image
+                  src="/images/side-table.jpg"
+                  alt="Wooden dining interior with neutral textiles and stoneware"
+                  fill
+                  priority
+                  sizes="100vw"
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+            </figure>
+          </div>
+        </section>
 
-            <div className="divide-y divide-hairline">
-              {VALUES.map((val) => (
-                <div
-                  key={val.number}
-                  className="py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+        <section className="section band band--line" id="principles">
+          <div className="shell">
+            <div className="section-head">
+              <h2
+                className="display-2"
+                data-reveal
+                style={{ maxWidth: "20ch" }}
+              >
+                <span className="mask-line">
+                  <span>Three quiet principles</span>
+                </span>
+              </h2>
+            </div>
+            <FaqAccordion items={PRINCIPLES} />
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="shell">
+            <div
+              className="center flow-lg"
+              style={{ maxWidth: "660px", marginInline: "auto" }}
+              data-reveal
+            >
+              <h2 className="display-2">
+                <span className="mask-line is-in">
+                  <span>Quiet objects for everyday living.</span>
+                </span>
+              </h2>
+              <div className="cluster" style={{ justifyContent: "center" }}>
+                <a
+                  className="btn btn--brass btn--lg"
+                  href={buildGeneralEnquiryUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <span className="md:col-span-2 text-[18px] text-subtle">
-                    {val.number}
-                  </span>
-                  <h3 className="md:col-span-4 text-[22px] md:text-[26px] font-light text-ink">
-                    {val.title}
-                  </h3>
-                  <p className="md:col-span-6 text-[16px] leading-[1.6] text-muted max-w-xl">
-                    {val.body}
-                  </p>
-                </div>
-              ))}
+                  Chat on WhatsApp
+                </a>
+                <Link className="btn btn--outline btn--lg" href="/items">
+                  Explore catalog
+                </Link>
+              </div>
             </div>
           </div>
         </section>

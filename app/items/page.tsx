@@ -1,47 +1,85 @@
-import { Suspense } from "react";
+import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CatalogFilterClient } from "@/components/CatalogFilterClient";
+import { buildGeneralEnquiryUrl } from "@/lib/whatsapp";
 
-interface ItemsPageProps {
-  searchParams: Promise<{ category?: string }>;
-}
-
-async function CatalogContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ category?: string }>;
-}) {
-  const resolved = await searchParams;
-  return <CatalogFilterClient initialCategory={resolved.category} />;
-}
-
-export default function ItemsPage({ searchParams }: ItemsPageProps) {
+export default function ItemsPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-warm text-ink">
+    <div className="min-h-screen flex flex-col">
       <Header />
 
-      <main className="flex-1 max-w-[1600px] w-full mx-auto px-5 md:px-8 lg:px-10 py-10 md:py-16">
-        <div className="max-w-3xl pb-10">
-          <h1 className="text-[36px] md:text-[50px] font-light leading-[1.1] tracking-[-0.02em] text-ink">
-            Furniture &amp; everyday utensils
-          </h1>
-          <p className="mt-4 text-[16px] leading-[1.6] text-muted max-w-xl">
-            Every piece is photographed in daylight and reserved directly on
-            WhatsApp. Open any item for material notes, measurements, and a
-            pre-filled enquiry.
-          </p>
-        </div>
+      <main className="flex-1">
+        <section className="page-head">
+          <div className="shell">
+            <h1
+              className="display-1"
+              data-mask
+              style={{ maxWidth: "16ch" }}
+            >
+              <span className="mask-line">
+                <span>Furniture &amp;</span>
+              </span>
+              <span
+                className="mask-line"
+                style={{ "--rd": "90ms" } as CSSProperties}
+              >
+                <span>everyday utensils</span>
+              </span>
+            </h1>
+            <p
+              className="lede"
+              style={{ marginTop: "var(--stack-4)", maxWidth: "56ch" }}
+            >
+              Every piece is photographed in daylight and reserved directly on
+              WhatsApp. Open any item for material notes, measurements, and a
+              pre-filled enquiry.
+            </p>
+          </div>
+        </section>
 
-        <Suspense
-          fallback={
-            <div className="py-12 border-t border-hairline text-[14px] text-subtle">
-              Loading collection...
-            </div>
-          }
+        <section
+          className="section"
+          id="categories"
+          style={{ paddingTop: "clamp(28px, 3vw, 44px)" }}
         >
-          <CatalogContent searchParams={searchParams} />
-        </Suspense>
+          <div className="shell-wide">
+            <CatalogFilterClient />
+          </div>
+        </section>
+
+        <section className="section band band--line">
+          <div className="shell">
+            <div
+              className="center flow-lg"
+              style={{ maxWidth: "660px", marginInline: "auto" }}
+              data-reveal
+            >
+              <h2 className="display-2">
+                <span className="mask-line is-in">
+                  <span>Quiet objects for everyday living.</span>
+                </span>
+              </h2>
+              <div className="cluster" style={{ justifyContent: "center" }}>
+                <a
+                  className="btn btn--brass btn--lg"
+                  href={buildGeneralEnquiryUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Chat on WhatsApp
+                </a>
+                <Link
+                  className="btn btn--outline btn--lg"
+                  href="/#how-it-works"
+                >
+                  How it works
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />
